@@ -7,7 +7,12 @@ services:
     restart: unless-stopped
     privileged: true
     ports:
-      - "3123:3123"
+      # Published on all IPv4 interfaces, not all interfaces: a bare
+    # "PORT:PORT" makes Docker bind [::] as well as 0.0.0.0, and this
+    # host has a public IPv6 - so the bare form puts the service on the
+    # internet. Naming 0.0.0.0 keeps the LAN and the tailnet
+    # (hermes-lab.tail046ac3.ts.net) working and leaves IPv6 closed.
+    - "0.0.0.0:3123:3123"
     environment:
       - PORT=3123
       - NODE_ENV=production
